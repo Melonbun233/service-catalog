@@ -2407,11 +2407,9 @@ func (c *controller) prepareUpdateInstanceRequest(instance *v1beta1.ServiceInsta
 		}
 
 		// Only send the plan ID if the plan ID has changed from what the Broker has
-		if instance.Status.ExternalProperties == nil ||
-			servicePlan.Spec.ExternalID != instance.Status.ExternalProperties.ClusterServicePlanExternalID {
-			planID := servicePlan.Spec.ExternalID
-			request.PlanID = &planID
-		}
+		planID := servicePlan.Spec.ExternalID
+		request.PlanID = &planID
+
 		// Only send the parameters if they have changed from what the Broker has
 		if instance.Status.ExternalProperties == nil ||
 			rh.inProgressProperties.ParameterChecksum != instance.Status.ExternalProperties.ParameterChecksum {
@@ -2446,11 +2444,9 @@ func (c *controller) prepareUpdateInstanceRequest(instance *v1beta1.ServiceInsta
 		}
 
 		// Only send the plan ID if the plan ID has changed from what the Broker has
-		if instance.Status.ExternalProperties == nil ||
-			servicePlan.Spec.ExternalID != instance.Status.ExternalProperties.ServicePlanExternalID {
-			planID := servicePlan.Spec.ExternalID
-			request.PlanID = &planID
-		}
+		planID := servicePlan.Spec.ExternalID
+		request.PlanID = &planID
+
 		// Only send the parameters if they have changed from what the Broker has
 		if instance.Status.ExternalProperties == nil ||
 			rh.inProgressProperties.ParameterChecksum != instance.Status.ExternalProperties.ParameterChecksum {
